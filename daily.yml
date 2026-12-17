@@ -1,0 +1,39 @@
+name: Bellhaven daily review
+on:
+  schedule:
+    - cron: '15 6 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        options: [full, match]
+        default: full
+      preview:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: bellhaven-daily
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare local review queue
+        shell: pwsh
+        env:
+          BELLHAVEN_DATA_DIR: ${{ vars.BELLHAVEN_DATA_DIR }}
+          BELLHAVEN_CRM_TOKEN: ${{ secrets.BELLHAVEN_CRM_TOKEN }}
+          SCOPE: ${{ inputs.scope || 'full' }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          $options = @('Bellhaven.pyz','run','--scope',$env:SCOPE)
+          if ($env:PREVIEW -eq 'true') { $options += '--preview' }
+          python @options
+          exit $LASTEXITCODE

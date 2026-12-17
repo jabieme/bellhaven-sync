@@ -1,0 +1,21 @@
+[crm]
+label = "LIVE"
+base_url = "https://analyst-assessment-production.up.railway.app/api/v1"
+token_env = "BELLHAVEN_CRM_TOKEN"
+# Preconfigured for interview purposes only. In production, the application would
+# automatically discover the Bellhaven parent account ID through the CRM API.
+bellhaven_parent_id = "0015QAPLGS3FVYEEEM"
+requests_enabled = true
+writes_enabled = true
+windows_https = true
+
+[site]
+base_url = "https://analyst-assessment-production.up.railway.app"
+windows_https = true
+delay = 2
+
+[care]
+"Memory Support" = "Memory Care"
+"Assisted Living" = "Assisted Living"
+"Short-Term Rehabilitation & Nursing" = "Skilled Nursing"
+"Independent Living" = "Independent Living"
